@@ -1,0 +1,230 @@
+[
+  {
+    "from": "Y1S1-ref-math-1",
+    "to": "Y1S2-ref-math-2",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y1S2-ref-math-2",
+    "to": "Y2S1-MAT2016",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-MAT2016",
+    "to": "Y2S2-MAT2017",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S2-MAT2017",
+    "to": "Y3S1-SYS3101",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S2-SYS3001",
+    "to": "Y3S1-SYS3101",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y1S1-ref-physics-1",
+    "to": "Y1S2-ref-physics-2",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y1S2-ref-physics-2",
+    "to": "Y2S1-SYS2101",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y1S2-ref-physics-2",
+    "to": "Y2S1-SYS2103",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y1S2-ref-physics-2",
+    "to": "Y2S1-SYS3004",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-SYS2101",
+    "to": "Y2S2-SYS3002",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S2-SYS3002",
+    "to": "Y3S1-SYS3102",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S2-SYS3002",
+    "to": "Y3S1-SYS3103",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3103",
+    "to": "Y3S2-SYS3201",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3103",
+    "to": "Y4S1-SYS4101",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S2-SYS3201",
+    "to": "Y4S2-SYS4205",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y4S1-SYS4101",
+    "to": "Y4S2-SYS4210",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-SYS2103",
+    "to": "Y2S2-SYS3202",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S2-SYS3202",
+    "to": "Y3S1-SYS3108",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S2-SYS3202",
+    "to": "Y3S1-SYS3104",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3104",
+    "to": "Y3S2-SYS3203",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3104",
+    "to": "Y3S2-SYS3204",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y1S1-ref-chem-1",
+    "to": "Y1S2-ref-chem-2",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y1S2-ref-chem-2",
+    "to": "Y2S1-SYS2104",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-SYS2104",
+    "to": "Y3S1-SYS3105",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-SYS3004",
+    "to": "Y3S1-SYS3105",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-SYS2104",
+    "to": "Y2S2-SYS3005",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3105",
+    "to": "Y3S2-SYS3205",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S2-SYS3005",
+    "to": "Y3S1-SYS3106",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3106",
+    "to": "Y3S2-SYS3206",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S2-SYS3206",
+    "to": "Y4S1-SYS4209",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S2-SYS3005",
+    "to": "Y3S2-SYS3207",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S2-SYS3207",
+    "to": "Y4S1-SYS4105",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y1S2-ref-computing",
+    "to": "Y2S1-SYS2105",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-SYS2105",
+    "to": "Y3S2-SYS3107",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-SYS2105",
+    "to": "Y3S1-SYS4106",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-SYS2105",
+    "to": "Y4S2-SYS4211",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S2-SYS3107",
+    "to": "Y4S1-SYS3208",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS4106",
+    "to": "Y4S2-SYS4207",
+    "kind": "diagram",
+    "verifiedPrerequisite": false
+  }
+]
