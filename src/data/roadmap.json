@@ -1,12 +1,13 @@
 {
   "source": "https://system.yonsei.ac.kr/images/sub/curriculum.jpg",
   "categories": {
-    "common": "공통 과목",
-    "design-theory": "설계 이론",
-    "design-lab": "설계 실험",
-    "device-theory": "공정/소자 이론",
-    "device-lab": "공정/소자 실험",
-    "software": "소프트웨어"
+    "foundations": "기초 공통",
+    "devices": "반도체 소자·공정",
+    "circuits": "회로 설계",
+    "digital": "디지털 시스템 설계",
+    "systems": "컴퓨터 시스템",
+    "ai": "인공지능",
+    "capstone": "전공 공통·종합설계"
   },
   "placements": [
     {
@@ -21,14 +22,14 @@
       "courseId": "ref-physics-1",
       "grade": 1,
       "semester": 1,
-      "lane": 5
+      "lane": 2
     },
     {
       "id": "Y1S1-ref-chem-1",
       "courseId": "ref-chem-1",
       "grade": 1,
       "semester": 1,
-      "lane": 10
+      "lane": 3
     },
     {
       "id": "Y1S2-ref-math-2",
@@ -42,21 +43,21 @@
       "courseId": "ref-physics-2",
       "grade": 1,
       "semester": 2,
-      "lane": 5
+      "lane": 2
     },
     {
       "id": "Y1S2-ref-chem-2",
       "courseId": "ref-chem-2",
       "grade": 1,
       "semester": 2,
-      "lane": 10
+      "lane": 3
     },
     {
       "id": "Y1S2-ref-computing",
       "courseId": "ref-computing",
       "grade": 1,
       "semester": 2,
-      "lane": 13
+      "lane": 4
     },
     {
       "id": "Y2S1-MAT2016",
@@ -70,42 +71,42 @@
       "courseId": "SYS2101",
       "grade": 2,
       "semester": 1,
-      "lane": 5
+      "lane": 8
     },
     {
       "id": "Y2S1-SYS2102",
       "courseId": "SYS2102",
       "grade": 2,
       "semester": 1,
-      "lane": 6
+      "lane": 9
     },
     {
       "id": "Y2S1-SYS2103",
       "courseId": "SYS2103",
       "grade": 2,
       "semester": 1,
-      "lane": 7
+      "lane": 10
     },
     {
       "id": "Y2S1-SYS3004",
       "courseId": "SYS3004",
       "grade": 2,
       "semester": 1,
-      "lane": 9
+      "lane": 2
     },
     {
       "id": "Y2S1-SYS2104",
       "courseId": "SYS2104",
       "grade": 2,
       "semester": 1,
-      "lane": 10
+      "lane": 5
     },
     {
       "id": "Y2S1-SYS2105",
       "courseId": "SYS2105",
       "grade": 2,
       "semester": 1,
-      "lane": 13
+      "lane": 4
     },
     {
       "id": "Y2S2-MAT2017",
@@ -126,147 +127,149 @@
       "courseId": "SYS3002",
       "grade": 2,
       "semester": 2,
-      "lane": 5
+      "lane": 8
     },
     {
       "id": "Y2S2-SYS2102",
       "courseId": "SYS2102",
+      "primary": true,
       "grade": 2,
       "semester": 2,
-      "lane": 6
+      "lane": 9
     },
     {
       "id": "Y2S2-SYS3202",
       "courseId": "SYS3202",
       "grade": 2,
       "semester": 2,
-      "lane": 7
+      "lane": 10
     },
     {
       "id": "Y2S2-SYS3005",
       "courseId": "SYS3005",
       "grade": 2,
       "semester": 2,
-      "lane": 11
+      "lane": 6
     },
     {
       "id": "Y3S1-SYS3101",
       "courseId": "SYS3101",
       "grade": 3,
       "semester": 1,
-      "lane": 2
+      "lane": 1
     },
     {
       "id": "Y3S1-SYS3102",
       "courseId": "SYS3102",
       "grade": 3,
       "semester": 1,
-      "lane": 4
+      "lane": 9
     },
     {
       "id": "Y3S1-SYS3103",
       "courseId": "SYS3103",
       "grade": 3,
       "semester": 1,
-      "lane": 5
+      "lane": 8
     },
     {
       "id": "Y3S1-SYS3108",
       "courseId": "SYS3108",
+      "primary": true,
       "grade": 3,
       "semester": 1,
-      "lane": 7
+      "lane": 10
     },
     {
       "id": "Y3S1-SYS3104",
       "courseId": "SYS3104",
       "grade": 3,
       "semester": 1,
-      "lane": 9
+      "lane": 11
     },
     {
       "id": "Y3S1-SYS3105",
       "courseId": "SYS3105",
       "grade": 3,
       "semester": 1,
-      "lane": 10
+      "lane": 5
     },
     {
       "id": "Y3S1-SYS3106",
       "courseId": "SYS3106",
       "grade": 3,
       "semester": 1,
-      "lane": 11
+      "lane": 6
     },
     {
       "id": "Y3S1-SYS4106",
       "courseId": "SYS4106",
       "grade": 3,
       "semester": 1,
-      "lane": 15
+      "lane": 14
     },
     {
       "id": "Y3S1-SYS3209",
       "courseId": "SYS3209",
       "grade": 3,
       "semester": 1,
-      "lane": 16
+      "lane": 13
     },
     {
       "id": "Y3S2-SYS2106",
       "courseId": "SYS2106",
       "grade": 3,
       "semester": 2,
-      "lane": 3
+      "lane": 15
     },
     {
       "id": "Y3S2-SYS3201",
       "courseId": "SYS3201",
       "grade": 3,
       "semester": 2,
-      "lane": 5
+      "lane": 8
     },
     {
       "id": "Y3S2-SYS3108",
       "courseId": "SYS3108",
       "grade": 3,
       "semester": 2,
-      "lane": 7
+      "lane": 10
     },
     {
       "id": "Y3S2-SYS3203",
       "courseId": "SYS3203",
       "grade": 3,
       "semester": 2,
-      "lane": 8
+      "lane": 11
     },
     {
       "id": "Y3S2-SYS3204",
       "courseId": "SYS3204",
       "grade": 3,
       "semester": 2,
-      "lane": 9
+      "lane": 12
     },
     {
       "id": "Y3S2-SYS3205",
       "courseId": "SYS3205",
       "grade": 3,
       "semester": 2,
-      "lane": 10
+      "lane": 5
     },
     {
       "id": "Y3S2-SYS3206",
       "courseId": "SYS3206",
       "grade": 3,
       "semester": 2,
-      "lane": 11
+      "lane": 6
     },
     {
       "id": "Y3S2-SYS3207",
       "courseId": "SYS3207",
       "grade": 3,
       "semester": 2,
-      "lane": 12
+      "lane": 7
     },
     {
       "id": "Y3S2-SYS3107",
@@ -280,42 +283,42 @@
       "courseId": "SYS4203",
       "grade": 4,
       "semester": 1,
-      "lane": 2
+      "lane": 16
     },
     {
       "id": "Y4S1-SYS4204",
       "courseId": "SYS4204",
       "grade": 4,
       "semester": 1,
-      "lane": 3
+      "lane": 15
     },
     {
       "id": "Y4S1-SYS4101",
       "courseId": "SYS4101",
       "grade": 4,
       "semester": 1,
-      "lane": 4
+      "lane": 9
     },
     {
       "id": "Y4S1-SYS4208",
       "courseId": "SYS4208",
       "grade": 4,
       "semester": 1,
-      "lane": 8
+      "lane": 11
     },
     {
       "id": "Y4S1-SYS4209",
       "courseId": "SYS4209",
       "grade": 4,
       "semester": 1,
-      "lane": 11
+      "lane": 6
     },
     {
       "id": "Y4S1-SYS4105",
       "courseId": "SYS4105",
       "grade": 4,
       "semester": 1,
-      "lane": 12
+      "lane": 7
     },
     {
       "id": "Y4S1-SYS3208",
@@ -329,49 +332,49 @@
       "courseId": "SYS4203",
       "grade": 4,
       "semester": 2,
-      "lane": 2
+      "lane": 16
     },
     {
       "id": "Y4S2-SYS4204",
       "courseId": "SYS4204",
       "grade": 4,
       "semester": 2,
-      "lane": 3
+      "lane": 15
     },
     {
       "id": "Y4S2-SYS4210",
       "courseId": "SYS4210",
       "grade": 4,
       "semester": 2,
-      "lane": 4
+      "lane": 9
     },
     {
       "id": "Y4S2-SYS4205",
       "courseId": "SYS4205",
       "grade": 4,
       "semester": 2,
-      "lane": 5
+      "lane": 8
     },
     {
       "id": "Y4S2-SYS4105",
       "courseId": "SYS4105",
       "grade": 4,
       "semester": 2,
-      "lane": 12
+      "lane": 7
     },
     {
       "id": "Y4S2-SYS4211",
       "courseId": "SYS4211",
       "grade": 4,
       "semester": 2,
-      "lane": 14
+      "lane": 13
     },
     {
       "id": "Y4S2-SYS4207",
       "courseId": "SYS4207",
       "grade": 4,
       "semester": 2,
-      "lane": 15
+      "lane": 14
     }
   ]
 }

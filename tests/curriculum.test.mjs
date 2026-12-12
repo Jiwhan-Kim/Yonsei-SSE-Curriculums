@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { categories, connections, courseById, courses, emptyFilters, historyOf, placements,
+import { categories, connections, courseById, courses, emptyFilters, groupCards, historyOf, latestYear, placements,
   relatedCourses, selectRoadmap, years } from '../src/curriculum.ts'
 
 const annual = (year, filters = {}) => selectRoadmap('annual', year, { ...emptyFilters, ...filters })
@@ -11,17 +11,54 @@ test('catalog, placements, references and diagram edges retain distinct keys', (
   assert.equal(courses.length, 48)
   assert.equal(courseById.size, 48)
   assert.equal(courses.filter(c => c.code).length, 41)
-  assert.equal(Object.keys(categories).length, 6)
+  assert.equal(Object.keys(categories).length, 7)
   const { cards, extra, edges } = overall()
-  assert.equal(cards.length, 52)
+  assert.equal(placements.length, 52)
+  assert.equal(cards.length, 49)
   assert.equal(new Set(cards.map(p => p.courseId)).size, 47)
-  assert.equal(new Set(cards.map(p => p.id)).size, 52)
-  assert.equal(new Set(cards.map(p => [p.grade, p.semester, p.lane].join('/'))).size, 52)
+  assert.equal(new Set(cards.map(p => p.id)).size, cards.length)
+  assert.equal(new Set(cards.map(p => [p.grade, p.semester, p.lane].join('/'))).size, cards.length)
   assert.deepEqual(extra.map(c => c.id), ['SYS1101'])
-  assert.equal(edges.length, 38)
-  assert.ok(connections.every(e => e.kind === 'diagram' && !e.verifiedPrerequisite))
+  assert.equal(edges.filter(e => e.kind === 'diagram').length, 38)
+  assert.equal(edges.filter(e => e.kind === 'recommended').length, 10)
+  assert.equal(new Set(connections.map(e => e.from + ':' + e.to)).size, connections.length)
+  for (const edge of connections) {
+    assert.equal(edge.verifiedPrerequisite, false)
+    const from = placements.find(p => p.id === edge.from)
+    const to = placements.find(p => p.id === edge.to)
+    assert.ok(from.grade * 2 + from.semester < to.grade * 2 + to.semester)
+  }
   for (const p of placements) assert.ok(categories[courseById.get(p.courseId).category])
   for (const c of courses.filter(c => !c.code)) assert.equal(historyOf(c.id).length, 0)
+})
+
+test('curriculum follows the most recent offering year independently of the annual selector', () => {
+  const model = selectRoadmap('roadmap', 2023, emptyFilters)
+  assert.equal(model.basis, latestYear)
+  assert.equal(latestYear, 2026)
+  const sysSlots = model.cards.filter(c => c.courseId.startsWith('SYS')).map(c => c.id)
+  const annualSlots = annual(latestYear).cards.map(c => c.id)
+  assert.deepEqual(annualSlots.filter(id => !sysSlots.includes(id)), ['Y2S1-SYS2102', 'Y3S2-SYS3108'])
+  assert.ok(sysSlots.every(id => annualSlots.includes(id)))
+  assert.deepEqual(model.cards.filter(c => c.courseId === 'SYS2102').map(c => c.id), ['Y2S2-SYS2102'])
+  assert.deepEqual(model.cards.filter(c => c.courseId === 'SYS3108').map(c => c.id), ['Y3S1-SYS3108'])
+  assert.ok(model.edges.some(e => e.from === 'Y3S1-SYS3108' && e.to === 'Y4S2-SYS4205'))
+  assert.equal(model.cards.filter(c => c.sections === 0).length, 9)
+  assert.deepEqual(model.cards.filter(c => c.courseId === 'SYS4105').map(c => c.semester), [1])
+  assert.equal(model.cards.find(c => c.courseId === 'SYS3202').grade, 2)
+})
+
+test('curriculum groups, independent formats, tags and recommended paths', () => {
+  const groups = groupCards(overall().cards)
+  assert.deepEqual(groups.map(g => [g.track ?? g.category, new Set(g.cards.map(c => c.courseId)).size]),
+    [['foundations',13],['devices',9],['circuits',9],['digital',3],['HW',4],['SW',4],['ai',2],['capstone',3]])
+  assert.deepEqual(overall({query:'#OS'}).cards.map(c => c.courseId), ['SYS3107','SYS4211'])
+  assert.deepEqual(overall({query:' compiler '}).cards.map(c => c.courseId), ['SYS3208'])
+  assert.deepEqual(overall({category:'systems',format:'실험'}).cards.map(c => c.courseId), ['SYS3204'])
+  assert.ok(overall({format:'실험'}).cards.every(c => c.courseId.startsWith('SYS')))
+  assert.ok(overall({query:'rtl',category:'digital'}).cards.some(c => c.courseId === 'SYS3202'))
+  assert.ok(relatedCourses('SYS3203','recommended').some(c => c.id === 'SYS4208'))
+  assert.ok(relatedCourses('SYS3107','recommended').some(c => c.id === 'SYS4211'))
 })
 
 test('annual cards reconcile to every individual offering in its recorded grade and term', () => {
@@ -80,10 +117,10 @@ test('preserves null schedules, source strings, lab numbers and term ordering', 
 test('search combines name/code/professor with category and type in the selected period', () => {
   assert.deepEqual(overall({ query: ' sYs 3202 ' }).cards.map(c => c.courseId), ['SYS3202'])
   assert.deepEqual(overall({ query: '시스템 반도체 공학개론' }).extra.map(c => c.id), ['SYS1101'])
-  assert.ok(overall({ query: '양 준 성', category: 'software' }).cards.some(c => c.courseId === 'SYS2105'))
+  assert.ok(overall({ query: '양 준 성', category: 'foundations' }).cards.some(c => c.courseId === 'SYS2105'))
   assert.ok(!annual(2026, { query: '양준성' }).cards.some(c => c.courseId === 'SYS2105'))
-  assert.ok(annual(2024, { query: '양준성', category: 'software' }).cards.some(c => c.courseId === 'SYS2105'))
-  assert.deepEqual(annual(2026,{ query:'정재용', category:'design-theory', type:'전필' }).cards.filter(c => c.courseId === 'SYS3202').map(c=>c.id), ['Y2S2-SYS3202'])
+  assert.ok(annual(2024, { query: '양준성', category: 'foundations' }).cards.some(c => c.courseId === 'SYS2105'))
+  assert.deepEqual(annual(2026,{ query:'정재용', category:'digital', type:'전필' }).cards.filter(c => c.courseId === 'SYS3202').map(c=>c.id), ['Y2S2-SYS3202'])
   assert.deepEqual(annual(2026,{ query:'SYS3202', type:'대교' }).cards, [])
   assert.ok(relatedCourses('SYS3202').some(c => c.id === 'SYS2103'))
   assert.ok(!annual(2024).edges.some(e => e.from.includes('SYS3202') || e.to.includes('SYS3202')))

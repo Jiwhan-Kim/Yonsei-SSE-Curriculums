@@ -226,5 +226,65 @@
     "to": "Y4S2-SYS4207",
     "kind": "diagram",
     "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S1-SYS2101",
+    "to": "Y2S2-SYS2102",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y2S2-SYS3005",
+    "to": "Y4S1-SYS4209",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3108",
+    "to": "Y4S2-SYS4205",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S2-SYS3203",
+    "to": "Y4S1-SYS4208",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3209",
+    "to": "Y3S2-SYS3107",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3209",
+    "to": "Y4S1-SYS3208",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S2-SYS3107",
+    "to": "Y4S2-SYS4211",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3104",
+    "to": "Y3S2-SYS3107",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S2-SYS3203",
+    "to": "Y4S2-SYS4211",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
+  },
+  {
+    "from": "Y3S1-SYS3101",
+    "to": "Y4S2-SYS4207",
+    "kind": "recommended",
+    "verifiedPrerequisite": false
   }
 ]

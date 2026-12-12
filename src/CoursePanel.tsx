@@ -1,5 +1,5 @@
 import { Fragment, useLayoutEffect, useRef, useState } from 'react'
-import { categoryName, historyOf, relatedCourses, sources, years } from './curriculum'
+import { categoryName, historyOf, isSysCourse, latestYear, relatedCourses, sources, years } from './curriculum'
 import type { Course, Offering } from './curriculum'
 
 // Editorial summaries of the named courses on the department's curriculum page.
@@ -13,8 +13,6 @@ const summaries: Record<string, string> = {
   SYS3208: '프로그래밍 언어의 특징을 비교하고 컴파일러의 구조를 배웁니다.',
   SYS4105: '시뮬레이터로 반도체소자를 설계하며 소자 이론을 적용합니다.',
   SYS4203: '방학 중 산업 현장 실습을 통해 문제 해결을 경험합니다.',
-  MAT2016: '상미분방정식의 해를 구하고 공학 문제를 미분방정식으로 모델링합니다.',
-  'ref-math-1': '고급미적분의 개념을 익히고 응용 문제를 풉니다.',
 }
 const recordKey = (row: Offering) => [row.year, row.semester, row.section, row.lab].join('-')
 
@@ -51,18 +49,21 @@ function History({ course, selectedYear }: { course: Course; selectedYear?: numb
             <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
         </dl></td></tr>}</Fragment>
       })}</tbody>
-    </table> : <p className="history-empty">{filter ? `${filter}학년도` : '2021–2026학년도'} 자료에서 이 과목의 개설 기록을 찾을 수 없습니다.</p>}
+    </table> : <p className="history-empty">{filter || `${years.at(-1)}–${latestYear}`}학년도 자료에서 이 과목의 개설 기록을 찾을 수 없습니다.</p>}
   </section>
 }
 
-interface Props { course: Course; selectedYear?: number; close: () => void; navigate: (id: string) => void }
+interface Props { course: Course; selectedYear: number; close: () => void; navigate: (id: string) => void }
 export function CoursePanel({ course, selectedYear, close, navigate }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const history = historyOf(course.id)
-  const latest = history[0]
-  const types = latest ? [...new Set(history.filter(r => r.year === latest.year && r.semester === latest.semester).map(r => r.type))].join(' · ') : ''
-  const related = relatedCourses(course.id)
+  const sys = isSysCourse(course)
+  const current = history.find(row => row.year === selectedYear)
+  const basis = current ?? history[0]
+  const types = basis ? [...new Set(history.filter(r => r.year === basis.year && r.semester === basis.semester).map(r => r.type))].join(' · ') : ''
+  const diagram = relatedCourses(course.id, 'diagram')
+  const recommended = relatedCourses(course.id, 'recommended')
   useLayoutEffect(() => {
     const element = dialog.current!
     element.showModal()
@@ -79,24 +80,33 @@ export function CoursePanel({ course, selectedYear, close, navigate }: Props) {
     <div className="panel-content">
       <div className="panel-bar"><strong>과목 상세</strong><button className="close-button" onClick={close} aria-label="과목 상세 닫기">×</button></div>
       <header className="course-intro" data-field={course.category}>
-        <span className="course-code">{course.code ?? '참고 과목 · 학정번호 미확인'}</span>
+        {sys && <span className="course-code">{course.code}</span>}
         <h2 id="course-title" ref={title} tabIndex={-1}>{course.name}</h2>
-        <div className="metadata"><span><i className="field-mark" />{categoryName(course)}</span>
+        {sys && <div className="metadata"><span><i className="field-mark" />{categoryName(course)}</span>
           <span>{course.credits === null ? '학점 미확인' : `${course.credits}학점`}</span>
-          <span>{latest ? `${types} (${latest.year}년 ${latest.semester}학기)` : '과목종별 미확인'}</span>
-        </div>
+          <span>{course.format}</span>
+          <span>{basis ? `${types} (${basis.year}년 ${basis.semester}학기)` : '과목종별 미확인'}</span>
+        </div>}
+        {course.tags && <div className="course-tags">{course.tags.map(tag => <span key={tag}>#{tag}</span>)}</div>}
+        {sys && !current && <p className="basis-note">{selectedYear}학년도 학과 개설 기록이 없습니다.</p>}
       </header>
       <div className="panel-body">
         <History key={course.id} course={course} selectedYear={selectedYear} />
-        <section className="panel-section"><h3>과목 소개</h3>
+        {sys && <section className="panel-section"><h3>과목 소개</h3>
           <p>{summaries[course.id] ?? '이 과목의 소개는 아직 준비되지 않았습니다.'}</p>
           <a href={sources.department} target="_blank" rel="noreferrer">{summaries[course.id] ? '요약 출처 · 학과 교과소개' : '학과 교과소개'} ↗</a>
-        </section>
-        <section className="panel-section"><h3>관련 과목</h3>
-          {related.length ? <div className="related-buttons">{related.map(c => <button key={c.id} onClick={() => navigate(c.id)}>{c.name} <span aria-hidden="true">›</span></button>)}</div> :
-            <p>학과 도식에 연결된 과목이 없습니다.</p>}
-        </section>
-        <section className="panel-section"><h3>수강 후기</h3><p>아직 등록된 수강 후기가 없습니다.</p></section>
+        </section>}
+        {sys && <section className="panel-section"><h3>관련 과목</h3>
+          {!diagram.length && !recommended.length && <p>연결된 과목이 없습니다.</p>}
+          {[{ label: '학과 도식', courses: diagram }, { label: '추천 학습 경로', courses: recommended }].map(group =>
+            group.courses.length > 0 && <div key={group.label} className="related-group">
+              <h4>{group.label}</h4>
+              <div className="related-buttons">{group.courses.map(c => c.code
+                ? <button key={c.id} onClick={() => navigate(c.id)}>{c.name} <span aria-hidden="true">›</span></button>
+                : <span key={c.id}>{c.name}</span>)}</div>
+            </div>)}
+        </section>}
+        {sys && <section className="panel-section"><h3>수강 후기</h3><p>아직 등록된 수강 후기가 없습니다.</p></section>}
         <a className="catalog-link" href={sources.catalog} target="_blank" rel="noreferrer">연세대학교 수강편람 ↗</a>
       </div>
     </div>

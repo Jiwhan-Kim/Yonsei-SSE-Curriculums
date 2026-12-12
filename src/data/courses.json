@@ -3,336 +3,571 @@
     "id": "MAT2016",
     "code": "MAT2016",
     "name": "공학수학(3)",
-    "category": "common",
+    "category": "foundations",
     "credits": 3
   },
   {
     "id": "MAT2017",
     "code": "MAT2017",
     "name": "공학수학(4)",
-    "category": "common",
+    "category": "foundations",
     "credits": 3
   },
   {
     "id": "SYS1101",
     "code": "SYS1101",
     "name": "시스템반도체공학개론",
-    "category": null,
-    "credits": 3
+    "category": "capstone",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "전공 탐색"
+    ]
   },
   {
     "id": "SYS2101",
     "code": "SYS2101",
     "name": "회로이론",
-    "category": "design-theory",
-    "credits": 3
+    "category": "circuits",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "Analog",
+      "아날로그",
+      "회로 해석"
+    ]
   },
   {
     "id": "SYS2102",
     "code": "SYS2102",
     "name": "아날로그회로실험",
-    "category": "design-lab",
-    "credits": 3
+    "category": "circuits",
+    "credits": 3,
+    "format": "실험",
+    "tags": [
+      "Analog",
+      "아날로그"
+    ]
   },
   {
     "id": "SYS2103",
     "code": "SYS2103",
     "name": "기초디지털논리회로",
-    "category": "design-theory",
-    "credits": 3
+    "category": "digital",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "Digital",
+      "디지털",
+      "논리회로",
+      "EDA"
+    ]
   },
   {
     "id": "SYS2104",
     "code": "SYS2104",
     "name": "재료과학의기초",
-    "category": "device-theory",
-    "credits": 3
+    "category": "devices",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "재료",
+      "물성"
+    ]
   },
   {
     "id": "SYS2105",
     "code": "SYS2105",
     "name": "데이터구조및알고리즘",
-    "category": "software",
-    "credits": 3
+    "category": "foundations",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "자료구조",
+      "알고리즘",
+      "Algorithms"
+    ]
   },
   {
     "id": "SYS2106",
     "code": "SYS2106",
     "name": "시스템반도체개론",
-    "category": "common",
-    "credits": 3
+    "category": "capstone",
+    "credits": 3,
+    "format": "세미나",
+    "tags": [
+      "전공 탐색",
+      "세미나"
+    ]
   },
   {
     "id": "SYS3001",
     "code": "SYS3001",
     "name": "신호와시스템",
-    "category": "common",
-    "credits": 3
+    "category": "foundations",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "신호처리",
+      "시스템"
+    ]
   },
   {
     "id": "SYS3002",
     "code": "SYS3002",
     "name": "전자회로1",
-    "category": "design-theory",
-    "credits": 3
+    "category": "circuits",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "Analog",
+      "아날로그",
+      "MOSFET",
+      "BJT"
+    ]
   },
   {
     "id": "SYS3004",
     "code": "SYS3004",
     "name": "전자기학",
-    "category": "design-theory",
-    "credits": 3
+    "category": "foundations",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "전자기장"
+    ]
   },
   {
     "id": "SYS3005",
     "code": "SYS3005",
     "name": "반도체소자물리",
-    "category": "device-theory",
-    "credits": 3
+    "category": "devices",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "소자물리",
+      "트랜지스터"
+    ]
   },
   {
     "id": "SYS3101",
     "code": "SYS3101",
     "name": "확률및랜덤변수",
-    "category": "design-theory",
-    "credits": 3
+    "category": "foundations",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "확률",
+      "랜덤변수"
+    ]
   },
   {
     "id": "SYS3102",
     "code": "SYS3102",
     "name": "전자회로설계및실험",
-    "category": "design-lab",
-    "credits": 3
+    "category": "circuits",
+    "credits": 3,
+    "format": "실험",
+    "tags": [
+      "Analog",
+      "아날로그",
+      "회로 설계"
+    ]
   },
   {
     "id": "SYS3103",
     "code": "SYS3103",
     "name": "전자회로2",
-    "category": "design-theory",
-    "credits": 3
+    "category": "circuits",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "Analog",
+      "아날로그",
+      "증폭기"
+    ]
   },
   {
     "id": "SYS3104",
     "code": "SYS3104",
     "name": "컴퓨터구조론",
-    "category": "design-theory",
-    "credits": 3
+    "category": "systems",
+    "credits": 3,
+    "track": "HW",
+    "format": "이론",
+    "tags": [
+      "Architecture",
+      "컴퓨터구조",
+      "프로세서"
+    ]
   },
   {
     "id": "SYS3105",
     "code": "SYS3105",
     "name": "양자역학",
-    "category": "device-theory",
-    "credits": 3
+    "category": "devices",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "양자역학"
+    ]
   },
   {
     "id": "SYS3106",
     "code": "SYS3106",
     "name": "메모리소자",
-    "category": "device-theory",
-    "credits": 3
+    "category": "devices",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "메모리",
+      "DRAM",
+      "SRAM"
+    ]
   },
   {
     "id": "SYS3107",
     "code": "SYS3107",
     "name": "운영체제",
-    "category": "software",
-    "credits": 3
+    "category": "systems",
+    "credits": 3,
+    "track": "SW",
+    "format": "이론",
+    "tags": [
+      "System Software",
+      "시스템 소프트웨어",
+      "OS",
+      "운영체제"
+    ]
   },
   {
     "id": "SYS3108",
     "code": "SYS3108",
     "name": "디지털설계및실험",
-    "category": "design-lab",
-    "credits": 3
+    "category": "digital",
+    "credits": 3,
+    "format": "실험",
+    "tags": [
+      "Digital",
+      "디지털",
+      "RTL",
+      "HDL"
+    ]
   },
   {
     "id": "SYS3201",
     "code": "SYS3201",
     "name": "디지털집적회로설계",
-    "category": "design-theory",
-    "credits": 3
+    "category": "circuits",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "Digital",
+      "디지털",
+      "CMOS",
+      "VLSI"
+    ]
   },
   {
     "id": "SYS3202",
     "code": "SYS3202",
     "name": "시스템반도체설계론",
-    "category": "design-theory",
-    "credits": 3
+    "category": "digital",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "Digital",
+      "디지털",
+      "RTL",
+      "FSM",
+      "Datapath"
+    ]
   },
   {
     "id": "SYS3203",
     "code": "SYS3203",
     "name": "MPU설계",
-    "category": "design-theory",
-    "credits": 3
+    "category": "systems",
+    "credits": 3,
+    "track": "HW",
+    "format": "이론",
+    "tags": [
+      "Architecture",
+      "프로세서",
+      "MPU"
+    ]
   },
   {
     "id": "SYS3204",
     "code": "SYS3204",
     "name": "MPU설계실험",
-    "category": "design-lab",
-    "credits": 3
+    "category": "systems",
+    "credits": 3,
+    "track": "HW",
+    "format": "실험",
+    "tags": [
+      "Architecture",
+      "Embedded",
+      "임베디드",
+      "MPU"
+    ]
   },
   {
     "id": "SYS3205",
     "code": "SYS3205",
     "name": "고체물리학",
-    "category": "device-theory",
-    "credits": 3
+    "category": "devices",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "고체물리"
+    ]
   },
   {
     "id": "SYS3206",
     "code": "SYS3206",
     "name": "반도체공정론",
-    "category": "device-theory",
-    "credits": 3
+    "category": "devices",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "반도체공정",
+      "공정기술"
+    ]
   },
   {
     "id": "SYS3207",
     "code": "SYS3207",
     "name": "반도체공정및소자모델링실험",
-    "category": "device-lab",
-    "credits": 3
+    "category": "devices",
+    "credits": 3,
+    "format": "실험",
+    "tags": [
+      "공정",
+      "소자 모델링",
+      "시뮬레이션"
+    ]
   },
   {
     "id": "SYS3208",
     "code": "SYS3208",
     "name": "시스템반도체소프트웨어설계",
-    "category": "software",
-    "credits": 3
+    "category": "systems",
+    "credits": 3,
+    "track": "SW",
+    "format": "이론",
+    "tags": [
+      "System Software",
+      "시스템 소프트웨어",
+      "Compiler",
+      "컴파일러"
+    ]
   },
   {
     "id": "SYS3209",
     "code": "SYS3209",
     "name": "시스템프로그래밍",
-    "category": "software",
-    "credits": 3
+    "category": "systems",
+    "credits": 3,
+    "track": "SW",
+    "format": "이론",
+    "tags": [
+      "System Software",
+      "시스템 소프트웨어",
+      "프로그래밍"
+    ]
   },
   {
     "id": "SYS4101",
     "code": "SYS4101",
     "name": "아날로그집적회로설계",
-    "category": "design-theory",
-    "credits": 3
+    "category": "circuits",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "Analog",
+      "아날로그",
+      "CMOS"
+    ]
   },
   {
     "id": "SYS4105",
     "code": "SYS4105",
     "name": "반도체소자제작실험",
-    "category": "device-lab",
-    "credits": 3
+    "category": "devices",
+    "credits": 3,
+    "format": "실험",
+    "tags": [
+      "소자 설계",
+      "시뮬레이션"
+    ]
   },
   {
     "id": "SYS4106",
     "code": "SYS4106",
     "name": "인공지능개론",
-    "category": "software",
-    "credits": 3
+    "category": "ai",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "AI",
+      "인공지능",
+      "컴퓨터비전"
+    ]
   },
   {
     "id": "SYS4203",
     "code": "SYS4203",
     "name": "현장학습",
-    "category": "common",
-    "credits": 3
+    "category": "capstone",
+    "credits": 3,
+    "format": "현장실습",
+    "tags": [
+      "현장실습"
+    ]
   },
   {
     "id": "SYS4204",
     "code": "SYS4204",
     "name": "시스템반도체설계",
-    "category": "common",
-    "credits": 3
+    "category": "capstone",
+    "credits": 3,
+    "format": "종합설계",
+    "tags": [
+      "Capstone",
+      "종합설계",
+      "프로젝트"
+    ]
   },
   {
     "id": "SYS4205",
     "code": "SYS4205",
     "name": "디지털IC설계실험",
-    "category": "design-lab",
-    "credits": 3
+    "category": "circuits",
+    "credits": 3,
+    "format": "실험",
+    "tags": [
+      "Digital",
+      "디지털",
+      "EDA",
+      "HDL"
+    ]
   },
   {
     "id": "SYS4207",
     "code": "SYS4207",
     "name": "기계학습개론",
-    "category": "software",
-    "credits": 3
+    "category": "ai",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "AI",
+      "인공지능",
+      "Machine Learning",
+      "머신러닝"
+    ]
   },
   {
     "id": "SYS4208",
     "code": "SYS4208",
     "name": "시스템아키텍처특론",
-    "category": "design-theory",
-    "credits": 3
+    "category": "systems",
+    "credits": 3,
+    "track": "HW",
+    "format": "이론",
+    "tags": [
+      "Architecture",
+      "아키텍처"
+    ]
   },
   {
     "id": "SYS4209",
     "code": "SYS4209",
     "name": "로직소자",
-    "category": "device-theory",
-    "credits": 3
+    "category": "devices",
+    "credits": 3,
+    "format": "이론",
+    "tags": [
+      "로직",
+      "트랜지스터"
+    ]
   },
   {
     "id": "SYS4210",
     "code": "SYS4210",
     "name": "아날로그IC설계실험",
-    "category": "design-lab",
-    "credits": 3
+    "category": "circuits",
+    "credits": 3,
+    "format": "실험",
+    "tags": [
+      "Analog",
+      "아날로그",
+      "IC"
+    ]
   },
   {
     "id": "SYS4211",
     "code": "SYS4211",
     "name": "고급운영체제",
-    "category": "software",
-    "credits": 3
+    "category": "systems",
+    "credits": 3,
+    "track": "SW",
+    "format": "이론",
+    "tags": [
+      "System Software",
+      "시스템 소프트웨어",
+      "OS",
+      "운영체제",
+      "Linux"
+    ]
   },
   {
     "id": "ref-chem-1",
     "code": null,
     "name": "공학화학(생물)및실험1",
-    "category": "common",
+    "category": "foundations",
     "credits": null
   },
   {
     "id": "ref-chem-2",
     "code": null,
     "name": "공학화학(생물)및실험2",
-    "category": "common",
+    "category": "foundations",
     "credits": null
   },
   {
     "id": "ref-computing",
     "code": null,
     "name": "공학정보처리",
-    "category": "software",
+    "category": "foundations",
     "credits": null
   },
   {
     "id": "ref-math-1",
     "code": null,
     "name": "공학수학1",
-    "category": "common",
+    "category": "foundations",
     "credits": null
   },
   {
     "id": "ref-math-2",
     "code": null,
     "name": "공학수학2",
-    "category": "common",
+    "category": "foundations",
     "credits": null
   },
   {
     "id": "ref-physics-1",
     "code": null,
     "name": "공학물리학및실험1",
-    "category": "common",
+    "category": "foundations",
     "credits": null
   },
   {
     "id": "ref-physics-2",
     "code": null,
     "name": "공학물리학및실험2",
-    "category": "common",
+    "category": "foundations",
     "credits": null
   }
 ]
