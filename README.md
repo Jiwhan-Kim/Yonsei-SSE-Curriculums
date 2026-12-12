@@ -1,5 +1,7 @@
 # 연세대학교 시스템반도체공학과 교과 로드맵
 
+[교과 로드맵 열기](https://jiwhan-kim.github.io/Yonsei-SSE-Curriculums/)
+
 연세대학교 시스템반도체공학과(Department of Systems Semiconductor Engineering)의 학기별 권장 과목과 2021–2026학년도 정규학기 개설 이력을 비교하는 한국어 웹 앱입니다. React, TypeScript, Vite로 구성했으며 조회에 필요한 데이터는 빌드에 포함됩니다.
 
 ## 로컬 실행
@@ -54,6 +56,8 @@ python yonsei-sse-handoff/tools/check_data.py
 
 빌드 결과는 `npm run preview`로 열 수 있습니다. [로컬 빌드 미리보기](http://localhost:4173/Yonsei-SSE-Curriculums/)
 
-## GitHub Pages 경로
+## GitHub Pages 자동 배포
 
-Vite의 `base`는 `/Yonsei-SSE-Curriculums/`입니다. 과목 상세는 `#/course/SYS3202` 형태의 해시 경로를 사용하므로 정적 호스팅에서 새로고침할 수 있습니다. 게시 대상은 `npm run build`가 생성한 `dist/`입니다. Excel, 인수인계 자료와 테스트 결과는 이 디렉터리에서 제외됩니다.
+`main`에 push하면 [GitHub Actions](https://github.com/Jiwhan-Kim/Yonsei-SSE-Curriculums/actions/workflows/pages.yml)에서 Node.js 24로 `npm ci`, `npm test`, `npm run build`를 실행합니다. 모든 단계가 성공하면 `dist/`를 GitHub Pages에 배포합니다. 같은 화면의 **Run workflow**에서 `main`을 선택해 수동으로 다시 배포할 수도 있습니다.
+
+Vite의 `base`는 `/Yonsei-SSE-Curriculums/`입니다. 과목 상세는 [SYS3202](https://jiwhan-kim.github.io/Yonsei-SSE-Curriculums/#/course/SYS3202)처럼 해시 경로를 사용하므로 정적 호스팅에서 새로고침할 수 있습니다. Excel, 인수인계 자료와 테스트 결과는 배포 대상에서 제외됩니다.
