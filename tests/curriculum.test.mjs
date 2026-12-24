@@ -1,11 +1,34 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { levels, systemCourses } from '../src/system/levels.ts'
+import { neighbors } from '../src/system/connections.ts'
 import { categories, connections, courseById, courses, emptyFilters, groupCards, historyOf, latestYear, placements,
   relatedCourses, selectRoadmap, years } from '../src/curriculum.ts'
 
 const annual = (year, filters = {}) => selectRoadmap('annual', year, { ...emptyFilters, ...filters })
 const overall = (filters = {}) => selectRoadmap('roadmap', 2026, { ...emptyFilters, ...filters })
 const position = (id, year) => annual(year).cards.filter(c => c.courseId === id).map(c => [c.grade, c.semester, c.sections])
+
+test('Atlas links work in both directions and point to catalog courses with history', () => {
+  const views = levels.flatMap(({ id, analog }) => analog ? [id, id+'/analog'] : [id])
+  assert.deepEqual(Object.keys(systemCourses).sort(), [...views].sort())
+  for (const view of views) {
+    const ids = systemCourses[view]
+    assert.ok(ids.length > 0)
+    assert.equal(new Set(ids).size, ids.length)
+    for (const id of ids) {
+      assert.equal(courseById.get(id)?.code, id)
+      assert.ok(historyOf(id).length > 0, id)
+    }
+    const links = neighbors(view)
+    assert.equal(links.some(link => link.up), view !== 'software')
+    assert.equal(links.some(link => !link.up), view !== 'process')
+    for (const { target, up, edge } of links) {
+      assert.ok(views.includes(target))
+      assert.ok(neighbors(target).some(link => link.edge === edge && link.target === view && up !== link.up))
+    }
+  }
+})
 
 test('catalog, placements, references and diagram edges retain distinct keys', () => {
   assert.equal(courses.length, 48)

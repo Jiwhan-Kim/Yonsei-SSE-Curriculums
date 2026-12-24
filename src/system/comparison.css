@@ -1,0 +1,166 @@
+.relations { margin: 0 0 24px }
+.relations a {
+  display: grid;
+  grid-template-columns: 44px 1fr 18px;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 14px;
+  letter-spacing: -.027em;
+  color: #50617b;
+  line-height: 1.55;
+}
+.relations strong { display: block; color: #192c4b; font-size: 15px; margin-bottom: 2px }
+.relations a:hover strong, .relations a:hover > svg { color: var(--blue) }
+.relation-direction {
+  font-weight: 600;
+  font-size: 13px;
+  background: #eff4ff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  padding: 5px 0;
+  gap: 1px;
+}
+.relation-direction svg { width: 14px }
+@media (min-width: 961px) {
+  header { position: sticky; top: 0; z-index: 4; background: white }
+  .overview { position: sticky; top: min(var(--header), 100svh - 628px); align-self: start }
+  .details { background: white; padding-block: clamp(20px, 3svh, 40px) }
+  .details h1 { margin-block: 8px 10px }
+  .intro { line-height: 1.65 }
+  .details figure { margin-block: 18px 22px }
+  .details figure .diagram { padding-block: 12px }
+  .details figure .diagram > svg { max-height: min(21svh, 212px) }
+  .details h2 { padding-bottom: 10px }
+  .details .courses a { min-height: 42px }
+}
+.comparison {
+  color: #152845;
+  width: min(1200px, 95vw);
+  border-radius: 22px;
+  overscroll-behavior: contain;
+  box-shadow: 0 30px 120px #0e204838;
+  max-width: 100%;
+}
+.comparison::backdrop { background: #0b1f46a6; backdrop-filter: blur(4px) }
+.comparison-body { padding: clamp(20px, 3vw, 42px) }
+.compare-heading, .compare-controls, .part-selector, .bit-readout, .bit, .build-steps, .build-steps > div, .part-selector button, .build-steps button {
+  display: flex;
+  align-items: center;
+}
+.compare-heading, .compare-controls { justify-content: space-between; gap: 16px; margin-bottom: 22px }
+.compare-heading .icon { align-self: flex-start; width: 40px; height: 40px }
+.compare-label { display: block; font-size: 14px; font-weight: 700; color: var(--blue); margin-bottom: 6px }
+.comparison h2 { font-size: clamp(22px, 2vw, 32px); line-height: 1.35; padding: 0; border: none; letter-spacing: -.055em }
+.comparison h2:focus { outline: none }
+.compare-controls { font-size: 15px; letter-spacing: -.02em; flex-wrap: wrap }
+.part-selector { gap: 6px }
+.part-selector button {
+  border: 1px solid #dbe3f0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  gap: 7px;
+  color: #364963;
+  font-weight: 600;
+}
+.part-selector button[aria-pressed=true], .part-selector button:hover { color: #173bab; border-color: #789afc; background: #eff4ff }
+.part-selector i { width: 9px; height: 9px; border-radius: 50% }
+.bit-readout { gap: 14px; color: #435473; font-weight: 600 }
+.bit { gap: 12px; background: #f2f6ff; color: #1942b8; padding: 5px 6px 5px 14px; border-radius: 22px }
+.bit b {
+  display: flex;
+  min-width: 52px;
+  background: #708099;
+  border-radius: 18px;
+  color: white;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 4px 4px;
+  line-height: 1;
+  font: 700 15px var(--mono);
+}
+.bit b::before { content:""; width: 19px; height: 19px; background: white; border-radius: 50% }
+.bit[aria-pressed=true] b { flex-direction: row-reverse; background: var(--blue); padding: 4px 4px 4px 10px }
+.panel-row { display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; gap: 24px }
+.compare-panel { position: relative; border: 1px solid #d7e1f1; border-radius: 14px }
+.compare-panel + .compare-panel::before {
+  content: "→";
+  position: absolute;
+  left: -13px;
+  top: 36%;
+  transform: translate(-50%,-50%);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #d2dff8;
+  font: bold 21px Arial, sans-serif;
+  color: var(--blue);
+}
+.comparison h3 { font-size: 17px; margin: 0; letter-spacing: -.04em }
+.compare-panel h3 { padding: 15px 20px; border-bottom: 1px solid var(--line) }
+.compare-panel h3 span { font: bold 15px var(--mono); margin-right: 10px; color: var(--blue) }
+.compare-panel .diagram { padding: 16px 10px }
+.compare-panel .diagram > svg { max-height: 236px; min-height: 140px }
+.panel-note { padding: 16px 20px 20px; border-top: 1px solid var(--line); letter-spacing: -.035em }
+.panel-note strong { font-size: 16px }
+.panel-note p, .build-up p { margin-top: 7px; font-size: 15px; color: #495c78; line-height: 1.65; letter-spacing: -.027em }
+.spot { cursor: pointer }
+.spot:hover { filter: brightness(.83) }
+.inverter-row { grid-template-columns: repeat(3, minmax(0,1fr)); grid-auto-flow: row }
+.build-up { padding: 18px 22px; background: #f2f6ff; border-radius: 14px; grid-column: 1/-1 }
+.build-steps { gap: 22px; flex-wrap: wrap }
+.build-steps > div { gap: 8px }
+.build-steps button { font-weight: 600; font-size: 14px; padding: 7px 12px; gap: 6px; white-space: nowrap; color: #3a5789; border-radius: 7px }
+.build-steps span { font: bold 13px var(--mono); opacity: .85 }
+.build-steps button:hover { background: #e2ebff }
+.build-steps button[aria-pressed=true] { color: white; background: var(--blue) }
+@media (min-width: 961px) and (max-height: 810px) {
+  .comparison-body { padding: 22px 28px }
+  .compare-heading, .compare-controls { margin-bottom: 14px }
+  .compare-panel h3 { padding-block: 10px }
+  .compare-panel .diagram { padding-block: 8px }
+  .compare-panel .diagram > svg { max-height: 23svh }
+  .panel-note { padding: 12px 16px }
+  .build-up { padding-block: 12px }
+  .panel-row { row-gap: 14px }
+}
+@media (max-width: 960px) {
+  .comparison { width: min(620px, 96vw) }
+  .panel-row { grid-auto-flow: row; gap: 22px }
+  .inverter-row { grid-template-columns: minmax(0, 1fr) }
+  .inverter-row .build-up { grid-row: 3; margin-top: -15px }
+  .compare-panel + .compare-panel::before {
+    left: 50%; top: -12px; transform: translate(-50%, -50%) rotate(90deg); width: 28px; height: 28px;
+  }
+  .compare-heading { position: sticky; top: 0; z-index: 3; background: white; margin: -12px 0 10px; padding-block: 10px }
+  .compare-controls { position: sticky; top: 70px; background: white; z-index: 2; padding: 10px 0; margin: -10px 0 6px }
+  .compare-panel h3 { padding: 10px 16px }
+  .panel-note { padding: 12px 16px 16px }
+  .build-steps, .build-steps > div { gap: 6px }
+  .build-steps > div { flex-wrap: wrap }
+  .build-up { padding: 12px }
+  .part-selector { flex: 1 0 100%; justify-content: space-between }
+  .part-selector button { padding: 8px 3px; justify-content: center; font-size: 13px; flex: auto; gap: 4px }
+  .part-selector i { width: 7px; height: 7px }
+  .compare-panel .diagram { padding: 12px }
+  .compare-controls { gap: 8px }
+}
+@media (max-width: 510px) {
+  .comparison-body { padding: 18px 12px }
+  .comparison h2 { font-size: clamp(15px,4.85vw,20px) }
+  .compare-heading { gap: 6px }
+  .comparison h3 { font-size: 16px }
+  .compare-panel .diagram > svg { max-height: 170px }
+  .relations a { font-size: 13px; gap: 8px; grid-template-columns: 42px 1fr 16px }
+  .relations strong, .panel-note p, .build-up p { font-size: 14px }
+  .part-selector { gap: 3px }
+  .build-steps > div { display: grid; grid-template-columns: 1fr 1fr; width: 100% }
+}

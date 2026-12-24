@@ -51,7 +51,7 @@ function App() {
   return <>
     <header className="masthead"><div className="wrap mast-inner">
       <div className="brand"><span className="chip-logo" aria-hidden="true"><i /></span><strong>연세대학교</strong><span className="dept">시스템반도체공학과</span></div>
-      <a href={sources.department} target="_blank" rel="noreferrer">학과 교과소개 <span aria-hidden="true">↗</span></a>
+      <div className="mast-links"><a href="../">전공 Hierarchy</a><a href={sources.department} target="_blank" rel="noreferrer">학과 교과소개 <span aria-hidden="true">↗</span></a></div>
     </div></header>
     <main className="wrap">
       <section className="hero" aria-labelledby="title"><ChipIllustration /><div className="hero-content">

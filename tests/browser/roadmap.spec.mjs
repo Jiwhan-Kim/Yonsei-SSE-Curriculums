@@ -11,7 +11,7 @@ test('project path, production assets, keyboard interaction, links and focus res
   const errors = [], requests = []
   page.on('pageerror', e => errors.push(e.message))
   page.on('response', response => { if (response.url().includes('/assets/')) requests.push([response.url(),response.status()]) })
-  await page.goto('./')
+  await page.goto('roadmap/')
   await expect(page.locator('.course-card')).toHaveCount(49)
   await expect(slot(page,'Y2S1-SYS2102')).toHaveCount(0)
   await expect(slot(page,'Y2S2-SYS2102')).toBeVisible()
@@ -52,7 +52,7 @@ test('project path, production assets, keyboard interaction, links and focus res
 })
 
 test('all years, relocated classes and individual sections', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('roadmap/')
   await annual(page)
   const year = page.getByRole('combobox',{name:'개설 학년도'})
   await expect(year).toHaveValue('2026')
@@ -81,7 +81,7 @@ test('all years, relocated classes and individual sections', async ({ page }) =>
 })
 
 test('search and filters, missing records, separate catalog-only course', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('roadmap/')
   await search(page).fill(' sYs 1101 ')
   await page.getByRole('button',{name:/시스템반도체공학개론/}).click()
   await expect(page.locator('.history-table tbody tr')).toHaveCount(4)
@@ -114,7 +114,7 @@ test('search and filters, missing records, separate catalog-only course', async 
 })
 
 test('field rows, tags, format and classification badges work together', async ({ page }, info) => {
-  await page.goto('./')
+  await page.goto('roadmap/')
   await expect(page.locator('.field-row')).toHaveCount(8)
   await expect(page.locator('.course-card:not([data-slot*="-SYS"]) small')).toHaveCount(0)
   await expect(page.locator('[data-track=HW] .course-card')).toHaveCount(4)
@@ -139,7 +139,7 @@ test('field rows, tags, format and classification badges work together', async (
 })
 
 test('shared link refresh, original lab values and missing time and room', async ({ page }) => {
-  await page.goto('./#/course/MAT2016')
+  await page.goto('roadmap/#/course/MAT2016')
   await page.reload()
   await page.getByRole('combobox',{name:'개설 이력 연도'}).selectOption('2022')
   await expect(page.locator('.section-number')).toHaveText(['15-01','15-02'])
@@ -147,15 +147,32 @@ test('shared link refresh, original lab values and missing time and room', async
   await expect(page.locator('.expanded-row')).toContainText('온라인')
   await page.keyboard.press('Escape')
   await expect(page).not.toHaveURL(/#\/course/)
-  await page.goto('./#/course/SYS4203')
+  await page.goto('roadmap/#/course/SYS4203')
   await expect(page.locator('.time-cell')).toHaveText(Array(6).fill('미기재'))
   await page.getByRole('button',{name:/분반 상세/}).first().click()
   await expect(page.locator('.expanded-row')).toContainText('강의실미기재')
 })
 
+test('course links shared while the roadmap was the first page still open the course', async ({ page }) => {
+  const panel = page.getByRole('dialog')
+  await page.goto('./#/course/SYS3202')
+  await expect(page).toHaveURL(/\/Yonsei-SSE-Curriculums\/roadmap\/#\/course\/SYS3202$/)
+  await expect(panel.getByRole('heading',{name:'시스템반도체설계론'})).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page).toHaveURL(/\/roadmap\/$/)
+  await page.getByRole('link',{name:'전공 Hierarchy'}).click()
+  await expect(page).toHaveURL(/\/Yonsei-SSE-Curriculums\/$/)
+  await page.locator('[data-layer=os]').click()
+  await page.evaluate(() => { location.hash = '#/course/MAT2016' })
+  await expect(page).toHaveURL(/\/roadmap\/#\/course\/MAT2016$/)
+  await expect(panel.getByRole('heading',{name:'공학수학(3)'})).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('[data-layer=os]')).toHaveAttribute('aria-expanded','true')
+})
+
 test('phone grade navigation, long course titles, panel width and scroll recovery', async ({ page }, info) => {
   await page.setViewportSize({width:390,height:844})
-  await page.goto('./')
+  await page.goto('roadmap/')
   const map = page.locator('.map-scroll')
   await shots(page,info,'mobile')
   await expect(page.locator('.course-card')).toHaveCount(7)
@@ -186,7 +203,7 @@ test('phone grade navigation, long course titles, panel width and scroll recover
 })
 
 test('narrow screens keep filters, names and section counts in their cells', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('roadmap/')
   for (const width of [320,375,430]) {
     await page.setViewportSize({width,height:810})
     for (const mode of ['교육과정 로드맵','연도별 개설 현황']) {
@@ -205,7 +222,7 @@ test('narrow screens keep filters, names and section counts in their cells', asy
 })
 
 test('connection endpoints follow cards on resize and paths clear intermediate cards', async ({ page }) => {
-  await page.goto('./')
+  await page.goto('roadmap/')
   for (const width of [1440,1024,390]) {
     await page.setViewportSize({width,height:900})
     await expect.poll(async () => page.evaluate(() => {

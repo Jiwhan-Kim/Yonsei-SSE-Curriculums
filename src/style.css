@@ -32,6 +32,7 @@ h1,h2,h3,p,dl,dd { margin: 0 }
 .brand { gap: 11px; letter-spacing: -.045em }
 .brand strong { font-size: 20px; color: #143358; font-weight: 800 }
 .dept { padding-left: 13px; margin-left: 2px; border-left: 1px solid #cad3db; font-size: 14px; font-weight: 650 }
+.mast-links { display: flex; gap: 24px }
 .mast-inner a { text-decoration: none; color: #485e71; font-weight: 600; font-size: 13px }
 .mast-inner a span { color: #337990; margin-left: 3px }
 .chip-logo { width: 33px; height: 33px; display: grid; place-items: center; background: var(--navy); border-radius: 8px }
@@ -249,6 +250,9 @@ footer a:hover,.mast-inner a:hover,.panel-body a:hover { text-decoration: underl
   .panel-body { padding: 18px 14px 32px }
 }
 @media (max-width: 480px) {
+  .mast-inner { flex-wrap: wrap; gap: 2px 8px; padding-block: 8px 4px }
+  .mast-links { gap: 16px }
+  .mast-links a { padding-block: 6px }
   .history-table { font-size: 12px }
   .history-table th,.history-table td { padding: 8px 3px }
   .history-table tbody th { min-width: 45px }
@@ -257,7 +261,6 @@ footer a:hover,.mast-inner a:hover,.panel-body a:hover { text-decoration: underl
   .history-table .section-number { font-size: 11px }
 }
 @media (max-width: 370px) {
-  .mast-inner { flex-wrap: wrap; padding-block: 7px }
   .filters select,.filters .year-filter { padding-left: 7px; font-size: 12px }
   .hero-facts span:last-child { display: none }
   .hero-facts { gap: 6px }

@@ -1,0 +1,11 @@
+{
+  "software": ["SYS3209", "SYS3208", "SYS3107"],
+  "architecture": ["SYS3104", "SYS3203", "SYS4208"],
+  "logic": ["SYS2103", "SYS3108", "SYS3202"],
+  "circuit": ["SYS3002", "SYS3201", "SYS4205"],
+  "circuit/analog": ["SYS3103", "SYS4101", "SYS4210"],
+  "layout": ["SYS3201", "SYS4205"],
+  "layout/analog": ["SYS4101", "SYS4210"],
+  "device": ["SYS3005", "SYS4209", "SYS4105"],
+  "process": ["SYS3206", "SYS3207", "SYS4105"]
+}

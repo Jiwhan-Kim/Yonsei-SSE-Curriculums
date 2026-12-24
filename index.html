@@ -2,13 +2,21 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // The roadmap was the first page until it moved to roadmap/. Course links shared before then still arrive here: /#/course/SYS3202
+      if (location.hash.startsWith('#/course/')) location.replace('roadmap/' + location.search + location.hash)
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#112c4b" />
-    <meta name="description" content="연세대학교 시스템반도체공학과의 학기별 교과 로드맵과 2021–2026학년도 과목별 개설 이력" />
-    <title>교과 로드맵 · 연세대학교 시스템반도체공학과</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="연세대학교 시스템반도체공학과의 전공을 제조 공정부터 소프트웨어까지 아홉 층으로 나누고, 층마다 가져올 약속과 덮어 둘 것, 배우는 과목을 연결해 보여 줍니다." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23a5abb3' d='M1 1h30v5H1z'/%3E%3Cpath fill='%232b46ff' d='M1 9h30v5H1z'/%3E%3Cpath fill='%23141517' d='M1 17h30v5H1zM1 25h14v6H1zM17 25h14v6H17z'/%3E%3C/svg%3E" />
+    <title>전공 Hierarchy · 연세대학교 시스템반도체공학과</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/hierarchy/main.tsx"></script>
   </body>
 </html>
