@@ -28,6 +28,16 @@ npm run dev
 - `index.html`이 진입점이고 화면 코드는 `src/hierarchy/`에 있습니다. `LayerPage.tsx`와 `CoursePage.tsx`가 두 페이지, `Figure.tsx`가 층별 그림, `wiring.ts`가 과목 연결선의 경로를 맡습니다.
 - 층 구분, 약속, 과목 배치는 공부를 돕기 위한 정리이며 학과의 공식 분류가 아닙니다.
 
+## Silicon Atlas 초안
+
+[로컬 반도체 시스템 탐색기](http://localhost:5173/Yonsei-SSE-Curriculums/system/)는 교과 로드맵과 별도의 페이지입니다. 왼쪽 분해도는 하나의 시스템을 설명하는 일곱 가지 관점을 보여 줍니다. 실제 칩의 물리적 적층 순서나 크기 비율과는 차이가 있습니다.
+
+- 층이나 이름을 선택해 그림과 관련 과목을 엽니다. 층 이름에 포커스를 두고 위아래 방향키로 이동할 수 있습니다. 과목을 누르면 기존 로드맵에서 개설 이력이 열립니다.
+- 디지털 논리, 회로 설계, 반도체 소자에서 입력을 바꿔 결과를 확인할 수 있습니다. 회로 설계와 레이아웃은 디지털과 아날로그 예시를 전환할 수 있습니다. 예를 들어 [아날로그 레이아웃](http://localhost:5173/Yonsei-SSE-Curriculums/system/#layout/analog)은 주소로 바로 열 수 있습니다.
+- **계층 연결**에서 상위 또는 하위 항목을 누르면 같은 예시를 여러 관점에서 비교할 수 있습니다. [인버터 비교](http://localhost:5173/Yonsei-SSE-Curriculums/system/#layout/compare/circuit)에서는 회로 기호나 레이아웃의 교차점을 눌러 PMOS·NMOS와 입력·출력을 추적합니다. A–A′는 선택한 소자의 단면을 나타냅니다. 레이아웃 겹쳐 보기는 도형을 이해하기 위한 표시 순서입니다. [공정 예시](http://localhost:5173/Yonsei-SSE-Curriculums/system/#device/compare/process)는 양성 감광막으로 게이트 전극을 패터닝하는 경우를 보여줍니다.
+- 탐색기의 관련 과목은 예시 주제에 맞춘 추천입니다. `src/data/systemCourses.json`에서 화면별 SYS 학정번호 배열을 바꾸면 표시 순서와 수를 조정할 수 있습니다. 과목명과 개설 이력은 기존 데이터에서 가져옵니다. `npm test`로 중복 학정번호, 잘못된 과목 참조와 양방향 연결을 점검합니다.
+- `system/index.html`이 진입점입니다. `src/system/levels.ts`에 설명이 있고 `connections.ts`에서 상하위 관계와 비교 주제를 정합니다. `Stack.tsx`는 분해도, `Figure.tsx`는 상세 그림, `Inverter.tsx`는 인버터와 소자, `Comparison.tsx`는 비교 화면을 그립니다.
+
 ## 로드맵과 개설 이력
 
 - **교육과정 로드맵**은 최신 학년도(현재 2026년)의 개설 자료를 기준으로 합니다. 두 학기에 모두 개설되는 아날로그회로실험은 2학년 2학기, 디지털설계및실험은 3학년 1학기에 한 번씩 표시합니다. 학과 개설 기록에 없는 수학·물리·화학·정보처리 과목은 학과 권장 위치에 과목명만 표시합니다. 모바일에서는 학년을 선택해 두 학기를 나란히 봅니다.

@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   base: '/Yonsei-SSE-Curriculums/',
   build: {
-    rollupOptions: { input: ['index.html', 'roadmap/index.html'] },
+    rollupOptions: { input: ['index.html', 'roadmap/index.html', 'system/index.html'] },
   },
   server: {
     fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/yonsei-sse-handoff/**', '**/CODEX_HANDOFF.md', '**/*.{xlsx,zip}'] },
