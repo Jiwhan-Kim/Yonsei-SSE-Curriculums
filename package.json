@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/curriculum.test.mjs",
+    "test": "node --test tests/curriculum.test.mjs tests/hierarchy.test.mjs",
     "test:ui": "playwright test"
   },
   "dependencies": {

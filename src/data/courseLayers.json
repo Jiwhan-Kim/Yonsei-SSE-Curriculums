@@ -1,0 +1,60 @@
+{
+  "SYS3206": { "layer": "fabrication", "about": "노광, 식각, 박막, 연마 같은 단위 공정과 이를 엮은 모듈 공정을 배웁니다." },
+  "SYS3207": { "layer": "fabrication", "about": "소자 시뮬레이터로 소자의 특성을 개선하는 방법을 찾습니다." },
+
+  "SYS2104": { "layer": "device", "about": "재료의 전기적, 광학적 특성을 배웁니다." },
+  "SYS3005": { "layer": "device", "about": "반도체에 필요한 양자역학과 소자의 동작 원리를 배웁니다." },
+  "SYS3106": { "layer": "device", "about": "DRAM, SRAM, NVM의 구조와 동작, 빠르고 전력을 아끼는 회로 기술을 배웁니다." },
+  "SYS3105": { "layer": "device", "about": "기본적인 양자역학과 이를 적용한 물리 과정을 배웁니다." },
+  "SYS3205": { "layer": "device", "about": "결정 구조, 격자 진동, 금속의 자유전자 이론을 배웁니다." },
+  "SYS4209": { "layer": "device", "about": "나노미터 규격 소자의 특성과 동작 원리를 배웁니다." },
+  "SYS4105": { "layer": "device", "about": "소자 시뮬레이터로 반도체 소자를 설계하는 방법을 익힙니다." },
+
+  "SYS2101": { "layer": "analog", "about": "저항, 인덕터, 커패시터와 OP AMP로 된 선형 회로를 해석합니다." },
+  "SYS3002": { "layer": "analog", "about": "MOSFET과 BJT의 동작을 배우고 이를 쓴 회로를 해석합니다." },
+  "SYS2102": { "layer": "analog", "about": "기초 회로의 이론을 실험으로 확인하고 응용 프로젝트를 합니다." },
+  "SYS3103": { "layer": "analog", "about": "연산증폭기, 귀환, 발진, A/D 변환 회로의 원리를 배웁니다." },
+  "SYS3102": { "layer": "analog", "about": "전자회로를 직접 만들며 설계 능력을 기릅니다." },
+  "SYS4101": { "layer": "analog", "about": "전압 이득, 주파수 특성과 보상, 귀환 회로 설계를 깊이 다룹니다." },
+
+  "SYS2103": { "layer": "digital", "about": "논리 소자의 특성을 익히고 논리회로를 CAD 도구로 설계합니다." },
+  "SYS3108": { "layer": "digital", "about": "디지털 논리회로를 실험으로 확인하고 프로젝트로 응용합니다." },
+  "SYS3201": { "layer": "digital", "about": "MOS 트랜지스터에서 시작해 CMOS 집적회로 설계를 배웁니다." },
+
+  "SYS4205": { "layer": "layout", "about": "HDL과 CAD 도구로 디지털 IC의 전체 설계 흐름을 다룹니다." },
+  "SYS4210": { "layer": "layout", "about": "아날로그 집적회로 설계의 전체 과정을 따라갑니다." },
+
+  "SYS3202": { "layer": "microarchitecture", "about": "순차회로와 비동기회로, 곱셈기와 상태기 같은 디지털 모듈을 설계합니다." },
+  "SYS3203": { "layer": "microarchitecture", "about": "성능을 높일 때 제어 장치, 연산 장치, 레지스터 파일이 어떻게 바뀌는지 봅니다." },
+
+  "SYS3104": { "layer": "architecture", "about": "하드웨어와 소프트웨어가 만나는 면에서 컴퓨터를 배웁니다." },
+  "SYS3204": { "layer": "architecture", "about": "마이크로프로세서에 메모리와 입출력을 잇고 인터럽트를 다룹니다." },
+  "SYS4208": { "layer": "architecture", "about": "컴퓨터 시스템을 이루는 요소와 최신 연구를 살펴봅니다." },
+
+  "SYS3107": { "layer": "os", "about": "프로세스, 메모리, 저장장치, 입출력 관리를 배우고 실습합니다." },
+  "SYS4211": { "layer": "os", "about": "리눅스의 내부 구현을 분석하고 프로그래밍 프로젝트를 합니다." },
+
+  "SYS2105": { "layer": "software", "about": "배열, 리스트, 트리, 그래프를 구현하고 문제 해결에 씁니다." },
+  "SYS3209": { "layer": "software", "about": "소프트웨어 쪽에서 컴퓨터 시스템을 제어하는 방법을 실습합니다." },
+  "SYS4106": { "layer": "software", "about": "컴퓨터 비전, 확률 모델링과 추론의 핵심을 배웁니다." },
+  "SYS3208": { "layer": "software", "about": "프로그래밍 언어의 특징과 컴파일러의 기본 구조를 배웁니다." },
+  "SYS4207": { "layer": "software", "about": "신경망과 회귀 같은 기계학습 알고리즘과 수학을 배웁니다." },
+
+  "ref-math-1": { "layer": "base", "about": "고급 미적분학과 응용문제를 다룹니다." },
+  "ref-math-2": { "layer": "base", "about": "벡터와 다변수 미적분학을 다룹니다." },
+  "ref-physics-1": { "layer": "base", "about": "역학, 에너지, 파동, 유체, 열을 수식으로 표현합니다." },
+  "ref-physics-2": { "layer": "base", "about": "전기, 자기, 빛과 현대 물리의 기본을 배웁니다.", "near": ["device", "analog", "digital"] },
+  "ref-chem-1": { "layer": "base", "about": "원자 구조와 화학 결합, 물질의 상태를 배웁니다.", "near": ["fabrication", "device"] },
+  "ref-chem-2": { "layer": "base", "about": "반응 속도와 평형, 전기화학을 배웁니다.", "near": ["fabrication", "device"] },
+  "ref-computing": { "layer": "base", "about": "프로그래밍 기초와 문제를 푸는 방법을 배웁니다.", "near": ["os", "software"] },
+  "MAT2016": { "layer": "base", "about": "상미분방정식을 풀고 모델링에 적용합니다.", "near": ["device", "analog"] },
+  "MAT2017": { "layer": "base", "about": "선형 방정식의 수치 해법과 그래프 최적화를 다룹니다.", "near": ["software"] },
+  "SYS3004": { "layer": "base", "about": "전하에서 시작해 맥스웰 방정식과 전자파까지 배웁니다.", "near": ["device", "analog"] },
+  "SYS3001": { "layer": "base", "about": "신호를 시간과 주파수 영역에서 해석하고 변환합니다.", "near": ["analog"] },
+  "SYS3101": { "layer": "base", "about": "확률 이론과 랜덤변수를 배웁니다.", "near": ["software"] },
+
+  "SYS1101": { "layer": "all", "about": "2024학년도까지 1학년에 열린 전공 입문 과목입니다." },
+  "SYS2106": { "layer": "all", "about": "국내외 연구자의 세미나와 발표로 분야 전반을 훑습니다." },
+  "SYS4203": { "layer": "all", "about": "방학 동안 산업 현장에서 실습합니다." },
+  "SYS4204": { "layer": "all", "about": "연구실에 소속되어 종합설계 프로젝트를 진행합니다." }
+}
